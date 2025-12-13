@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michal Štikar - PPC a data specialist</title>
+  <title>Michal Štikar - PPC specialist</title>
   <meta name="description" content="Michal Štikar je PPC a data specialista na online marketing.">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   
@@ -12,6 +12,20 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      .project-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .stat-item {
+        flex: none;
+        width: 100%;
+      }
+
+      .project-image {
+        height: 250px;
+      }
+
       .projects-grid {
         grid-template-columns: 1fr;
       }
@@ -23,10 +37,6 @@
 
       .project-card:nth-child(even) {
         direction: ltr;
-      }
-
-      .project-stats {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -413,7 +423,7 @@
   <!-- Projects Section -->
   <div class="projects-section">
     <div class="container">
-        <h2>Projekty na kterých pracuji</h2>
+        <h2>Moje projekty</h2>
 
         <div class="projects-grid">
           <!-- Pudeto -->
