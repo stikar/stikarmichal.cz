@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michal Štikar - PPC specialist a data analyst</title>
+  <title>Michal Štikar - PPC specialist</title>
   <meta name="description" content="Michal Štikar je PPC a data specialista na online marketing.">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   
@@ -12,6 +12,18 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      .project-card {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .project-card:nth-child(even) {
+        direction: ltr;
+      }
+
+      .project-stats {
+        grid-template-columns: 1fr;
+      }
     }
 
     body {
@@ -390,6 +402,70 @@
     <!-- Citation -->
     <div class="citate">
       „Mám více než 10 let zkušeností s výkonnostním marketingem a analytikou. Pomáhám e-shopům růst, zvyšovat počet objednávek i tržby díky chytrému propojení dat, kampaní a zákaznické zkušenosti."
+    </div>
+
+    <!-- Projects Section -->
+    <div class="projects-section">
+      <div class="container">
+        <h2>Moje projekty</h2>
+
+        <!-- Pudeto -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./img/agentura_pudeto.jpg" alt="Agentura Pudeto">
+          </div>
+          <div class="project-content">
+            <h3>Agentura Pudeto</h3>
+            <p>
+              Pudeto je online marketingová tým, který staví na datech a měřitelných výsledcích. 
+              Přemýšlíme v souvislostech, testujeme a pomáháme klientům růst. E-shopům a webům 
+              přinášíme vyšší konverze a tržby.
+            </p>
+            <div class="project-stats">
+              <div class="stat-item">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">kolegů a specialistů</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">140+</span>
+                <span class="stat-label">realizovaných projektů</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">200+ mil. Kč</span>
+                <span class="stat-label">spravovaných marketingových rozpočtů v minulém roce</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pobo -->
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./img/nastroj_pobo.jpg" alt="Pobo Page Builder">
+          </div>
+          <div class="project-content">
+            <h3>Pobo Page Builder</h3>
+            <p>
+              Nástroj pro e-shopy, který umožňuje upravovat texty i vizuály bez zásahu kodéra. 
+              Díky AI a A/B testům šetří klientům čas a systematicky zvyšuje výkon i konverze.
+            </p>
+            <div class="project-stats">
+              <div class="stat-item">
+                <span class="stat-number">8+</span>
+                <span class="stat-label">kolegů v týmu</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1 200+</span>
+                <span class="stat-label">aktivních e-shopů</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">600 000+</span>
+                <span class="stat-label">vytvořených stránek</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Conference Video Section -->
