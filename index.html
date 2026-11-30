@@ -3,664 +3,403 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Michal Štikar - Pudeto & Pobo Page Builder</title>
-  <meta name="description" content="Michal Štikar je PPC a data specialista na online marketing.">
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #333;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header Section */
-    .background-header {
-      background: linear-gradient(135deg, #00f5c4 0%, #00d4a8 100%);
-      color: #2d3748;
-      padding-bottom: 60px;
-    }
-
-    .header {
-      padding: 20px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .header-name {
-      font-family: 'Oswald', sans-serif;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    .header-menu a {
-      color: #2d3748;
-      text-decoration: none;
-      padding: 10px 20px;
-      border: 2px solid #2d3748;
-      border-radius: 25px;
-      transition: all 0.3s ease;
-      font-weight: 500;
-    }
-
-    .header-menu a:hover {
-      background: #ff0000;
-      color: white;
-      border-color: #ff0000;
-    }
-
-    /* Info Box */
-    .info-box {
-      padding: 40px 0;
-    }
-
-    .info-container {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .info-photo img {
-      width: 100%;
-      max-width: 400px;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-
-    .info-content h1 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 42px;
-      line-height: 1.3;
-      margin-bottom: 20px;
-      font-weight: 600;
-      color: #2d3748;
-    }
-
-    .info-content p {
-      font-size: 20px;
-      font-style: italic;
-      opacity: 0.9;
-      font-weight: 300;
-      color: #2d3748;
-    }
-
-    /* Icon Set */
-    .icon-set {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 40px;
-      padding: 80px 0;
-      text-align: center;
-    }
-
-    .icon-set span {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 30px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 30px rgba(0,0,0,0.08);
-      transition: all 0.3s ease;
-    }
-
-    .icon-set span:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 40px rgba(0, 245, 196, 0.3);
-    }
-
-    .icon-set img {
-      margin-bottom: 20px;
-      opacity: 0.8;
-      filter: drop-shadow(0 4px 8px rgba(0, 245, 196, 0.2));
-    }
-
-    .icon-set strong {
-      font-family: 'Oswald', sans-serif;
-      font-size: 20px;
-      margin: 15px 0;
-      color: #ff0000;
-      display: block;
-    }
-
-    .icon-set em {
-      font-style: normal;
-      font-size: 15px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    /* Citation */
-    .citate {
-      background: linear-gradient(135deg, #f0fffe 0%, #e0fffa 100%);
-      padding: 60px 80px;
-      border-radius: 20px;
-      font-size: 24px;
-      font-style: italic;
-      text-align: center;
-      line-height: 1.8;
-      color: #2d3748;
-      margin: 40px 0 80px;
-      box-shadow: 0 10px 40px rgba(0, 245, 196, 0.2);
-      position: relative;
-      border-left: 5px solid #00f5c4;
-    }
-
-    .citate:before {
-      content: '"';
-      font-size: 120px;
-      position: absolute;
-      top: -20px;
-      left: 30px;
-      color: rgba(0, 245, 196, 0.3);
-      font-family: Georgia, serif;
-    }
-
-    .conference-section {
-      margin: 60px 0 80px;
-      position: relative;
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%; /* 16:9 aspect ratio */
-      height: 0;
-      overflow: hidden;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0, 245, 196, 0.2);
-      border: 3px solid #00f5c4;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 20px;
-    }
-
-    .conference-caption {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 14px;
-      color: #666;
-      font-style: italic;
-    }
-
-    /* Footer */
-    footer {
-      background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
-      color: white;
-      padding: 60px 0 40px;
-      margin-top: 80px;
-      border-top: 4px solid #00f5c4;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .footer-name {
-      display: block;
-      font-family: 'Oswald', sans-serif;
-      font-size: 24px;
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
-
-    .footer-grid > div:first-child span {
-      display: block;
-      margin: 10px 0;
-    }
-
-    .footer-grid a {
-      color: #00f5c4;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .footer-grid a:hover {
-      color: #ff0000;
-    }
-
-    .footer-social {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-social a {
-      transition: transform 0.3s ease;
-      display: block;
-    }
-
-    .footer-social a:hover {
-      transform: scale(1.1);
-    }
-
-    .footer-social img {
-      filter: brightness(0) invert(1);
-      opacity: 0.9;
-      transition: all 0.3s ease;
-    }
-
-    .footer-social a:hover img {
-      opacity: 1;
-      filter: brightness(0) saturate(100%) invert(48%) sepia(95%) saturate(5906%) hue-rotate(158deg) brightness(102%) contrast(105%);
-    }
-
-    .projects-section {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      padding: 80px 0;
-      margin-top: 60px;
-    }
-
-    .projects-section h2 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 42px;
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 60px;
-      color: #2d3748;
-      position: relative;
-    }
-
-    .projects-section h2:after {
-      content: '';
-      position: absolute;
-      bottom: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80px;
-      height: 4px;
-      background: linear-gradient(135deg, #00f5c4 0%, #00d4a8 100%);
-      border-radius: 2px;
-    }
-
-    .projects-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-
-    .project-card {
-      background: white;
-      border-radius: 15px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-size: cover;
-      background-position: top;
-      background-repeat: no-repeat;
-      opacity: 0.12;
-      z-index: 1;
-    }
-
-    .project-card:nth-child(1)::before {
-      background-image: url('./img/pudeto_size_final.png');
-    }
-
-    .project-card:nth-child(2)::before {
-      background-image: url('./img/pobo_size_final.png');
-    }
-
-    .project-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .project-content h3 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: #2d3748;
-      margin-bottom: 15px;
-    }
-
-    .project-content p {
-      font-size: 16px;
-      line-height: 1.6;
-      color: #666;
-      margin-bottom: 25px;
-    }
-
-    .project-button {
-      display: inline-block;
-      background: #00f5c4;
-      color: #2d3748;
-      text-decoration: none;
-      padding: 12px 25px;
-      border-radius: 25px;
-      font-weight: 600;
-      transition: background 0.3s ease;
-      margin-bottom: 25px;
-    }
-
-    .project-button:hover {
-      background: #ff0000;
-      color: white;
-    }
-
-    .project-stats {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .stat-item {
-      flex: 1;
-      min-width: 150px;
-      text-align: center;
-      padding: 15px;
-      background: #f8f9fa;
-      border-radius: 10px;
-    }
-
-    .stat-number {
-      display: block;
-      font-family: 'Oswald', sans-serif;
-      font-size: 24px;
-      font-weight: 600;
-      color: #ff0000;
-      margin-bottom: 5px;
-    }
-
-    .stat-label {
-      font-size: 14px;
-      color: #666;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .info-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .info-photo img {
-        margin: 0 auto;
-      }
-
-      .info-content h1 {
-        font-size: 32px;
-      }
-
-      .icon-set {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 40px 0;
-      }
-
-      .citate {
-        padding: 40px 30px;
-        font-size: 18px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .footer-social {
-        justify-content: center;
-      }
-
-      .project-card {
-        padding: 25px;
-      }
-
-      .project-stats {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .stat-item {
-        min-width: auto;
-      }
-    }
-  </style>
-  
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-88016569-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-88016569-1');
+  <title>Michal Štikar – PPC a analytika pro e-shopy | Pudeto & Pobo</title>
+  <meta name="description" content="Michal Štikar – výkonnostní marketing a analytika pro e-shopy. Spoluzakladatel agentury Pudeto a nástroje Pobo Page Builder. Audity, měření, PPC a obsah.">
+  <meta name="author" content="Michal Štikar">
+  <link rel="canonical" href="https://stikarmichal.cz/">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Michal Štikar">
+  <meta property="og:url" content="https://stikarmichal.cz/">
+  <meta property="og:title" content="Michal Štikar – výkonnostní marketing a analytika pro e-shopy">
+  <meta property="og:description" content="PPC a data specialista. Spoluzakladatel agentury Pudeto a nástroje Pobo Page Builder.">
+  <meta property="og:image" content="https://stikarmichal.cz/img/web/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Michal Štikar sedí na židli v ateliéru">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@stikar_michal">
+  <meta name="theme-color" content="#f4f3ee">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/img/web/michal-studio-vyrez-1800.webp" imagesrcset="/img/web/michal-studio-vyrez-900.webp 432w, /img/web/michal-studio-vyrez-1800.webp 863w" imagesizes="(max-width: 900px) 25vh, 37vh" fetchpriority="high">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Michal Štikar",
+    "url": "https://stikarmichal.cz/",
+    "image": "https://stikarmichal.cz/img/web/og.jpg",
+    "jobTitle": "Specialista na výkonnostní marketing a analytiku",
+    "description": "PPC a data specialista. Spoluzakladatel agentury Pudeto a nástroje Pobo Page Builder.",
+    "email": "mailto:michal.stikar@pudeto.cz",
+    "knowsAbout": ["PPC", "Google Ads", "Sklik", "webová analytika", "e-commerce", "výkonnostní marketing"],
+    "worksFor": [
+      { "@type": "Organization", "name": "Pudeto", "url": "https://pudeto.cz/" },
+      { "@type": "Organization", "name": "Pobo Page Builder", "url": "https://www.pobo.cz/" }
+    ],
+    "sameAs": ["https://cz.linkedin.com/in/stikar", "https://twitter.com/stikar_michal"]
+  }
   </script>
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="modulepreload" href="/assets/js/modules/utils.js">
+  <link rel="modulepreload" href="/assets/js/modules/scroll-scenes.js">
+  <link rel="modulepreload" href="/assets/js/modules/reveal.js">
+  <link rel="modulepreload" href="/assets/js/modules/hero.js">
+  <link rel="modulepreload" href="/assets/js/modules/statement.js">
+  <link rel="modulepreload" href="/assets/js/modules/process.js">
+  <link rel="modulepreload" href="/assets/js/modules/quote.js">
+  <link rel="modulepreload" href="/assets/js/modules/projects.js">
+  <link rel="modulepreload" href="/assets/js/modules/gallery.js">
+  <link rel="modulepreload" href="/assets/js/modules/copy-email.js">
+  <link rel="modulepreload" href="/assets/js/modules/video.js">
+  <script type="module" src="/assets/js/main.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-88016569-1"></script>
+  <script src="/assets/js/analytics.js"></script>
 </head>
 
 <body>
-  <!-- Header Section -->
-  <div class="background-header">
-    <div class="header">
-      <div class="container">
-        <div class="header-inner">
-          <div class="header-name">
-            Michal Štikar
+  <a class="skip-link" href="#co-delam">Přeskočit na obsah</a>
+
+  <header class="nav">
+    <a class="nav__group nav__brand" href="#top" aria-label="Michal Štikar – nahoru">
+      <span class="nav__monogram">MŠ</span>
+      <span class="nav__name">Michal Štikar</span>
+    </a>
+    <nav class="nav__group nav__links" aria-label="Hlavní navigace">
+      <a class="nav__link" href="#co-delam">Co dělám</a>
+      <a class="nav__link" href="#projekty">Projekty</a>
+      <a class="nav__link" href="#prednasky">Přednášky</a>
+      <a class="nav__link" href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav__group nav__mail">
+      <span class="nav__email">michal.stikar@pudeto.cz</span>
+      <button class="nav__copy" type="button" data-copy="michal.stikar@pudeto.cz">Kopírovat</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top" data-module="hero">
+    <div class="hero__pin">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__inner container">
+        <div class="hero__copy hero__copy--intro">
+          <h1 class="hero__title reveal-text" data-reveal-text>Výkonnostní marketing a&nbsp;analytika <mark class="marker">pro e-shopy a&nbsp;weby.</mark></h1>
+        </div>
+        <div class="hero__copy hero__copy--about">
+          <h2 class="hero__subtitle">Jsem Michal. Propojuji <mark class="marker">kampaně, obsah a&nbsp;data.</mark></h2>
+          <p class="hero__text">Více než 10 let ve výkonnostním marketingu a analytice.</p>
+        </div>
+        <div class="hero__figure">
+          <div class="hero__bars" aria-hidden="true">
+            <span class="hero__bar" style="--from:0.14;--to:0.34"></span>
+            <span class="hero__bar" style="--from:0.2;--to:0.46"></span>
+            <span class="hero__bar" style="--from:0.16;--to:0.4"></span>
+            <span class="hero__bar" style="--from:0.24;--to:0.58"></span>
+            <span class="hero__bar" style="--from:0.2;--to:0.52"></span>
+            <span class="hero__bar" style="--from:0.28;--to:0.72"></span>
+            <span class="hero__bar" style="--from:0.26;--to:0.66"></span>
+            <span class="hero__bar" style="--from:0.34;--to:0.88"></span>
+            <span class="hero__bar" style="--from:0.4;--to:1"></span>
           </div>
-          <div class="header-menu">
-            <a href="#kontakt">Kontakt</a>
-          </div>
+          <img class="hero__portrait" src="/img/web/michal-studio-vyrez-1800.webp" srcset="/img/web/michal-studio-vyrez-900.webp 432w, /img/web/michal-studio-vyrez-1800.webp 863w" sizes="(max-width: 900px) 25vh, 37vh" width="863" height="1800" fetchpriority="high" alt="Michal Štikar sedí na židli">
+          <span class="hero__chip" style="--x:2%;--y:24%;--x-compact:4%;--y-compact:18%;--drift-x:-70;--drift-y:-90;--depth:14;--tilt:-4deg">ROAS <span class="hero__trend">↑</span></span>
+          <span class="hero__chip hero__chip--dark" style="--x:74%;--y:16%;--x-compact:60%;--y-compact:10%;--drift-x:80;--drift-y:-110;--depth:-10;--tilt:3deg">Google Ads</span>
+          <span class="hero__chip" style="--x:80%;--y:44%;--x-compact:64%;--y-compact:40%;--drift-x:110;--drift-y:-30;--depth:16;--tilt:-2deg">konverze <span class="hero__trend">↑</span></span>
+          <span class="hero__chip hero__chip--optional" style="--x:76%;--y:72%;--drift-x:90;--drift-y:70;--depth:-14;--tilt:4deg">Sklik</span>
         </div>
       </div>
     </div>
-    
-    <!-- Info Box -->
-    <div class="info-box">
-      <div class="container">
-        <div class="info-container">
-          <div class="info-photo">
-            <img src="./img/Michal - foto.png" alt="Michal Štikar">
-          </div>
-          <div class="info-content">
-            <h1>Výkonnostní marketing a analytika pro e-shopy a weby</h1>
-            <p>„Jsem spoluzakladatel agentury Pudeto a nástroje Pobo Page Builder."</p>
-          </div>
-        </div>
+  </section>
+
+  <main class="sheet">
+    <section class="statement" id="co-delam" data-module="statement">
+      <div class="statement__pin container">
+        <p class="statement__lead reveal" data-reveal>Spoluzaložil jsem <a class="logo-pill" href="https://pudeto.cz/" target="_blank" rel="noopener noreferrer"><img class="logo-pill__image" src="/assets/logo-pudeto.svg" width="221" height="59" alt="Pudeto"></a> a&nbsp;<a class="logo-pill" href="https://www.pobo.cz/" target="_blank" rel="noopener noreferrer"><img class="logo-pill__image logo-pill__image--tall" src="/assets/logo-pobo.webp" width="560" height="155" alt="Pobo Page Builder"></a>.</p>
+        <p class="statement__text" data-statement-text>Pro e-shopy <span class="statement__group"><b class="statement__pill">audituji účty</b>,</span> <span class="statement__group"><b class="statement__pill statement__pill--alt">nastavuji měření</b>,</span> <b class="statement__pill">spravuji PPC</b> a&nbsp;<span class="statement__group"><b class="statement__pill statement__pill--alt">vyhodnocuji data</b>,</span> aby rostly objednávky i&nbsp;tržby.</p>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Main Content -->
-  <div class="container">
-    <!-- Icon Set -->
-    <div class="icon-set">
-      <span>
-        <img src="./assets/lupa.svg" width="120" height="120" alt="Audity">
-        <strong>Audity účtů</strong>
-        <em>
-          Hledám slabá místa a navrhuji řešení, aby kampaně byly co nejvíce ziskové.
-        </em>
-      </span>
-      
-      <span>
-        <img src="./assets/nastaveni.svg" width="120" height="120" alt="Nastavení">
-        <strong>Nastavení měření</strong>
-        <em>
-          Základ pro správu, optimalizování a vyhodnocování kampaní.
-        </em>
-      </span>
-      
-      <span>
-        <img src="./assets/fotak.svg" width="120" height="120" alt="PPC nástroje">
-        <strong>Správa PPC nástrojů</strong>
-        <em>
-          Vytvořím a nastavím strategii tak, že z nich vytěžíme maximum.
-        </em>
-      </span>
-      
-      <span>
-        <img src="./assets/statistika.svg" width="120" height="120" alt="Data">
-        <strong>Vyhodnocení dat</strong>
-        <em>
-          Navrhuji takové změny, aby zákazníci neodcházeli ke konkurenci.
-        </em>
-      </span>
-    </div>
+    <section class="process" id="jak-pracuji">
+      <header class="process__head container">
+        <h2 class="section-title reveal-text" data-reveal-text>Reklama přivede. Stránka přesvědčí. <mark class="marker">Data řeknou, co dál.</mark></h2>
+        <p class="process__intro reveal" data-reveal>Kampaně a obsah e-shopu se většinou řeší zvlášť. Já je spojuji: v Pudetu spravujeme kampaně, v Pobu vznikají stránky, na které vedou.</p>
+      </header>
 
-    <!-- Citation -->
-    <div class="citate">
-      „Mám více než 10 let zkušeností s výkonnostním marketingem a analytikou. Pomáhám e-shopům růst, zvyšovat počet objednávek i tržby díky chytrému propojení dat, kampaní a zákaznické zkušenosti."
-    </div>
-  </div>
+      <div class="process__track" data-module="process">
+        <div class="process__pin container" data-process-pin>
+          <div class="rail">
+            <span class="rail__progress"></span>
+            <button class="rail__stop rail__stop--first" type="button" data-process-stop="0" style="--position:0">Audit</button>
+            <button class="rail__stop" type="button" data-process-stop="1" style="--position:0.25">Měření</button>
+            <button class="rail__stop" type="button" data-process-stop="2" style="--position:0.5">Kampaně</button>
+            <button class="rail__stop" type="button" data-process-stop="3" style="--position:0.75">Obsah</button>
+            <button class="rail__stop rail__stop--last" type="button" data-process-stop="4" style="--position:1">Data</button>
+          </div>
 
-  <!-- Projects Section -->
-  <div class="projects-section">
-    <div class="container">
-        <h2>Projekty postavené na reálné praxi</h2>
-
-        <div class="projects-grid">
-          <!-- Pudeto -->
-          <div class="project-card">
-            <div class="project-content">
-              <h3>Agentura Pudeto</h3>
-              <p>
-                Pudeto je online marketingová tým, který staví na datech a měřitelných výsledcích. 
-                Přemýšlíme v souvislostech, testujeme a pomáháme klientům růst. E-shopům a webům 
-                přinášíme vyšší konverze a tržby.
-              </p>
-              <a href="https://pudeto.cz/" target="_blank" rel="noopener noreferrer" class="project-button">
-                Více o Pudeto →
-              </a>
-              <div class="project-stats">
-                <div class="stat-item">
-                  <span class="stat-number">10+</span>
-                  <span class="stat-label">kolegů a specialistů</span>
+          <div class="demo is-step-0" aria-hidden="true" data-process-demo>
+            <p class="demo__bar">Ukázkový e-shop, ilustrační data</p>
+            <div class="demo__body">
+              <div class="demo__pane demo__pane--campaigns">
+                <p class="demo__pane-title">Reklama a kampaně</p>
+                <div class="ad">
+                  <span class="ad__label">Sponzorováno</span>
+                  <span class="ad__headline"><span class="demo__promise">Kokosový olej bio 500 ml</span></span>
+                  <span class="ad__text">Lisovaný za studena. Doprava zdarma.</span>
                 </div>
-                <div class="stat-item">
-                  <span class="stat-number">140+</span>
-                  <span class="stat-label">realizovaných projektů</span>
+                <div class="campaigns">
+                  <div class="campaigns__row">
+                    <span class="campaigns__name">Značka · vyhledávání</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:34;--after:36"></span></span>
+                    <span class="campaigns__status"></span>
+                  </div>
+                  <div class="campaigns__row" data-flag-at=".34" style="--order:0">
+                    <span class="campaigns__name">Nákupy · celý sortiment</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:84;--after:46"></span></span>
+                    <span class="campaigns__status"><span class="campaigns__flag">prodělává</span><span class="campaigns__fix">přeskupeno</span></span>
+                  </div>
+                  <div class="campaigns__row">
+                    <span class="campaigns__name">Nákupy · nejprodávanější</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:36;--after:78"></span></span>
+                    <span class="campaigns__status"></span>
+                  </div>
+                  <div class="campaigns__row" data-flag-at=".60" style="--order:1">
+                    <span class="campaigns__name">Obsahová síť · široké cílení</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:58;--after:5"></span></span>
+                    <span class="campaigns__status"><span class="campaigns__flag">bez objednávek</span><span class="campaigns__fix">vypnuto</span></span>
+                  </div>
+                  <div class="campaigns__row">
+                    <span class="campaigns__name">Remarketing</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:20;--after:40"></span></span>
+                    <span class="campaigns__status"></span>
+                  </div>
+                  <div class="campaigns__row" data-flag-at=".86" style="--order:2">
+                    <span class="campaigns__name">Sklik · vyhledávání</span>
+                    <span class="campaigns__bar"><span class="campaigns__fill" style="--before:48;--after:42"></span></span>
+                    <span class="campaigns__status"><span class="campaigns__flag">drahý proklik</span><span class="campaigns__fix">upraveno</span></span>
+                  </div>
                 </div>
-                <div class="stat-item">
-                  <span class="stat-number">200+ mil. Kč</span>
-                  <span class="stat-label">spravovaných marketingových rozpočtů v minulém roce</span>
+                <span class="demo__scan"></span>
+              </div>
+
+              <div class="demo__pane demo__pane--page">
+                <p class="demo__pane-title">Stránka, na kterou reklama vede</p>
+                <div class="wireframe">
+                  <div class="wireframe__before">
+                    <span class="wireframe__line"></span>
+                    <span class="wireframe__line" style="--width:94%"></span>
+                    <span class="wireframe__line" style="--width:98%"></span>
+                    <span class="wireframe__line" style="--width:62%"></span>
+                    <span class="wireframe__line"></span>
+                    <span class="wireframe__line" style="--width:90%"></span>
+                    <span class="wireframe__line" style="--width:96%"></span>
+                    <span class="wireframe__line" style="--width:40%"></span>
+                    <span class="wireframe__line" style="--width:97%"></span>
+                    <span class="wireframe__line" style="--width:88%"></span>
+                    <span class="wireframe__line" style="--width:70%"></span>
+                  </div>
+                  <div class="wireframe__after">
+                    <div class="wireframe__block wireframe__block--image" style="--order:0"></div>
+                    <div class="wireframe__block wireframe__block--title" style="--order:1"><span class="demo__promise">Kokosový olej bio 500 ml</span></div>
+                    <div class="wireframe__block wireframe__block--points" style="--order:2">
+                      <span class="wireframe__point"></span>
+                      <span class="wireframe__point" style="--width:70%"></span>
+                      <span class="wireframe__point" style="--width:82%"></span>
+                    </div>
+                    <div class="wireframe__block wireframe__block--cta" style="--order:3">Do košíku</div>
+                    <div class="wireframe__block wireframe__block--tiles" style="--order:4">
+                      <span class="wireframe__tile"></span>
+                      <span class="wireframe__tile"></span>
+                      <span class="wireframe__tile"></span>
+                    </div>
+                  </div>
                 </div>
+                <p class="demo__note">Stejný slib jako v reklamě</p>
+              </div>
+
+              <div class="demo__pane demo__pane--tracking tracking">
+                <p class="demo__pane-title">Měření</p>
+                <div class="tracking__chain">
+                  <span class="tracking__node tracking__node--source" style="--order:0">E-shop</span>
+                  <span class="tracking__link" style="--order:1"></span>
+                  <span class="tracking__node" style="--order:2">GA4</span>
+                  <span class="tracking__link" style="--order:3"></span>
+                  <span class="tracking__node" style="--order:4">Google Ads</span>
+                  <span class="tracking__link" style="--order:5"></span>
+                  <span class="tracking__node" style="--order:6">Sklik</span>
+                </div>
+                <ul class="tracking__events">
+                  <li class="tracking__event" style="--order:0">zobrazení produktu<span class="tracking__state"><span class="tracking__missing">neměří se</span><span class="tracking__measured">měří se</span></span></li>
+                  <li class="tracking__event" style="--order:1">vložení do košíku<span class="tracking__state"><span class="tracking__missing">neměří se</span><span class="tracking__measured">měří se</span></span></li>
+                  <li class="tracking__event" style="--order:2">objednávka a její hodnota<span class="tracking__state"><span class="tracking__missing">dvakrát</span><span class="tracking__measured">měří se</span></span></li>
+                </ul>
+              </div>
+
+              <div class="demo__pane demo__pane--funnel">
+                <p class="demo__pane-title">Cesta zákazníka</p>
+                <div class="funnel">
+                  <div class="funnel__row">Proklik<span class="funnel__bar" style="--order:0;--before:100;--after:100"></span></div>
+                  <div class="funnel__row">Produkt<span class="funnel__bar" style="--order:1;--before:60;--after:74"></span></div>
+                  <div class="funnel__row">Košík<span class="funnel__bar" style="--order:2;--before:13;--after:36"></span></div>
+                  <div class="funnel__row">Nákup<span class="funnel__bar" style="--order:3;--before:5;--after:21"></span></div>
+                </div>
+                <p class="funnel__notes">
+                  <span class="funnel__note funnel__note--unmeasured">Bez měření není vidět</span>
+                  <span class="funnel__note funnel__note--leak">Lidé odcházejí mezi produktem a košíkem</span>
+                  <span class="funnel__note funnel__note--loop">↺ Zpět do kampaní i obsahu</span>
+                </p>
               </div>
             </div>
           </div>
 
-          <!-- Pobo -->
-          <div class="project-card">
-            <div class="project-content">
-              <h3>Pobo Page Builder</h3>
-              <p>
-                Nástroj pro e-shopy, který umožňuje upravovat texty i vizuály bez zásahu kodéra. 
-                Díky AI a A/B testům šetří klientům čas a systematicky zvyšuje výkon i konverze.
-              </p>
-              <a href="https://www.pobo.cz/" target="_blank" rel="noopener noreferrer" class="project-button">
-                Více o Pobo →
-              </a>
-              <div class="project-stats">
-                <div class="stat-item">
-                  <span class="stat-number">8+</span>
-                  <span class="stat-label">kolegů v týmu</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-number">1 200+</span>
-                  <span class="stat-label">aktivních e-shopů</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-number">600 000+</span>
-                  <span class="stat-label">vytvořených stránek</span>
-                </div>
-              </div>
+          <div class="process__summary">
+            <div class="process__counter" aria-hidden="true">
+              <div class="process__counter-roll"><span class="process__counter-digit">01</span><span class="process__counter-digit">02</span><span class="process__counter-digit">03</span><span class="process__counter-digit">04</span><span class="process__counter-digit">05</span></div>
+              <span class="process__counter-total">/ 05</span>
+            </div>
+            <div class="process__steps">
+              <article class="process__step is-active" data-process-step>
+                <h3 class="process__step-title">Nejdřív zjistím, kudy peníze utíkají.</h3>
+                <p class="process__step-text">Projdu účet a hledám slabá místa: kampaně, které utrácejí bez výsledku, i příležitosti, které zůstávají ležet. Ke každému navrhnu řešení.</p>
+              </article>
+              <article class="process__step" data-process-step>
+                <h3 class="process__step-title">Bez měření je to hádání.</h3>
+                <p class="process__step-text">Nastavím měření tak, aby byla vidět celá cesta od prokliku po objednávku. Je to základ pro správu, optimalizaci i vyhodnocování kampaní.</p>
+              </article>
+              <article class="process__step" data-process-step>
+                <h3 class="process__step-title">Správní lidé na správný produkt.</h3>
+                <p class="process__step-text">Rozpočet přesunu tam, kde vydělává, a postavím strategii, ze které PPC nástroje vytěží maximum.</p>
+              </article>
+              <article class="process__step" data-process-step>
+                <h3 class="process__step-title">Klik je teprve polovina cesty.</h3>
+                <p class="process__step-text">Reklama něco slíbí a stránka to musí potvrdit. Připravím vstupní i produktové stránky tak, aby na kampaň navázaly a prodaly.</p>
+              </article>
+              <article class="process__step" data-process-step>
+                <h3 class="process__step-title">Co kampaně naučí obsah. A naopak.</h3>
+                <p class="process__step-text">Z dat je vidět, kde zákazníci odcházejí. Podle nich navrhuji změny v kampaních i obsahu, aby neodcházeli ke konkurenci. A jede se další kolo.</p>
+              </article>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <!-- End Projects Section -->
+    </section>
 
-    <!-- Conference Video Section -->
-  <div class="container">
-    <div class="conference-section">
-      <div class="video-wrapper">
-        <iframe 
-          width="100%" 
-          height="600" 
-          src="https://www.youtube.com/embed/WucUZUv0jK4" 
-          title="Michal Štikar - Prezentace" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-      <div class="conference-caption">
-        Záznam přednášky na konferenci Upterdam
-      </div>
-    </div>
+    <section class="quote" data-module="quote">
+      <figure class="quote__figure">
+        <img class="quote__image" src="/img/web/michal-prednaska-2000.webp" srcset="/img/web/michal-prednaska-1000.webp 1000w, /img/web/michal-prednaska-2000.webp 2000w" sizes="(max-width: 760px) 100vw, 56vw" width="2000" height="1334" loading="lazy" decoding="async" alt="Michal Štikar při přednášce">
+        <blockquote class="quote__body">
+          <p class="quote__text reveal-text" data-reveal-text>„Mám více než 10 let zkušeností s&nbsp;výkonnostním marketingem a&nbsp;analytikou. Pomáhám e-shopům růst, zvyšovat počet objednávek i&nbsp;tržby díky chytrému propojení <mark class="marker">dat, kampaní a&nbsp;zákaznické zkušenosti.</mark>“</p>
+        </blockquote>
+      </figure>
+    </section>
 
-    
-  </div>
-  <!-- End Main Content -->
+    <section class="projects container" id="projekty" data-module="projects">
+      <header class="projects__head">
+        <h2 class="section-title reveal-text" data-reveal-text>Projekty postavené na <mark class="marker">reálné praxi.</mark></h2>
+        <p class="projects__intro reveal" data-reveal>Agentura a nástroj, které jsem spoluzaložil a na kterých pracuji každý den.</p>
+      </header>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid" id="kontakt">
-        <div>
-          <span class="footer-name">
-            Michal Štikar
-          </span>
-          <span>E-mail: <a href="mailto:michal.stikar@pudeto.cz">michal.stikar@pudeto.cz</a></span>
-          <span>Telefon Pobo: <a href="tel:+420776179098">+420 776 179 098</a></span>
-        </div>
-        <div>
-          <div class="footer-social">
-            <a href="https://twitter.com/stikar_michal" aria-label="Twitter">
-              <img src="./assets/twitter.svg" width="50" height="50" alt="Twitter">
-            </a>
-            <a href="https://cz.linkedin.com/in/stikar" aria-label="LinkedIn">
-              <img src="./assets/linkedin.svg" width="50" height="50" alt="LinkedIn">
-            </a>
+      <article class="project project--dark" data-project>
+        <div class="project__copy">
+          <img class="project__logo project__logo--inverted" src="/assets/logo-pudeto.svg" width="221" height="59" loading="lazy" decoding="async" alt="Pudeto">
+          <h3 class="project__title">Agentura Pudeto</h3>
+          <p class="project__text">Pudeto je online marketingový tým, který staví na datech a měřitelných výsledcích. Přemýšlíme v souvislostech, testujeme a pomáháme klientům růst. E-shopům a webům přinášíme vyšší konverze a tržby.</p>
+          <div class="project__stats">
+              <div class="stat">
+                <span class="stat__value"><span data-count="10">10</span>+</span>
+                <span class="stat__label">kolegů a specialistů</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value"><span data-count="140">140</span>+</span>
+                <span class="stat__label">realizovaných projektů</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value"><span data-count="200">200</span>+ <span class="stat__unit">mil. Kč</span></span>
+                <span class="stat__label">spravovaných marketingových rozpočtů v minulém roce</span>
+              </div>
           </div>
+          <a class="button" href="https://pudeto.cz/" target="_blank" rel="noopener noreferrer">Více o Pudeto <span class="button__icon">↗</span></a>
+        </div>
+        <figure class="project__media">
+          <img class="project__image" src="/img/web/pudeto-tym-1200.webp" srcset="/img/web/pudeto-tym-800.webp 800w, /img/web/pudeto-tym-1200.webp 1200w, /img/web/pudeto-tym-1600.webp 1600w" sizes="(max-width: 900px) 92vw, (max-width: 1280px) 44vw, 570px" width="1600" height="1065" loading="lazy" decoding="async" alt="Tým agentury Pudeto ve fotoateliéru">
+        </figure>
+      </article>
+
+      <article class="project" data-project>
+        <div class="project__copy">
+          <img class="project__logo project__logo--tall" src="/assets/logo-pobo.webp" width="560" height="155" loading="lazy" decoding="async" alt="Pobo Page Builder">
+          <h3 class="project__title">Pobo Page Builder</h3>
+          <p class="project__text">Nástroj pro e-shopy, který umožňuje upravovat texty i vizuály bez zásahu kodéra. Díky AI a A/B testům šetří klientům čas a systematicky zvyšuje výkon i konverze.</p>
+          <div class="project__stats">
+              <div class="stat">
+                <span class="stat__value"><span data-count="8">8</span>+</span>
+                <span class="stat__label">kolegů v týmu</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value"><span data-count="1200">1 200</span>+</span>
+                <span class="stat__label">aktivních e-shopů</span>
+              </div>
+              <div class="stat">
+                <span class="stat__value"><span data-count="600000">600 000</span>+</span>
+                <span class="stat__label">vytvořených stránek</span>
+              </div>
+          </div>
+          <a class="button button--dark" href="https://www.pobo.cz/" target="_blank" rel="noopener noreferrer">Více o Pobo <span class="button__icon">↗</span></a>
+        </div>
+        <figure class="project__media">
+          <img class="project__image" src="/img/web/pobo-stanek-1200.webp" srcset="/img/web/pobo-stanek-800.webp 800w, /img/web/pobo-stanek-1200.webp 1200w, /img/web/pobo-stanek-1600.webp 1600w" sizes="(max-width: 900px) 92vw, (max-width: 1280px) 44vw, 570px" width="1600" height="1067" loading="lazy" decoding="async" alt="Tým Pobo Page Builder u výstavního stánku">
+        </figure>
+      </article>
+    </section>
+
+    <section class="talks" id="prednasky">
+      <header class="talks__head container">
+        <h2 class="section-title reveal-text" data-reveal-text>Přednáším o tom, <mark class="marker">co v praxi funguje.</mark></h2>
+        <p class="talks__intro reveal" data-reveal>Na konferencích i školeních sdílím zkušenosti z kampaní a dat.</p>
+      </header>
+
+      <div class="gallery" data-module="gallery">
+        <div class="gallery__row" data-gallery-row>
+          <figure class="gallery__item"><img class="gallery__image" src="/img/web/michal-upterdam-800.webp" srcset="/img/web/michal-upterdam-800.webp 800w, /img/web/michal-upterdam-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar na pódiu konference Upterdam"></figure>
+          <figure class="gallery__item"><img class="gallery__image" src="/img/web/michal-skoleni-800.webp" srcset="/img/web/michal-skoleni-800.webp 800w, /img/web/michal-skoleni-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar ukazuje na promítanou produktovou stránku"></figure>
+          <figure class="gallery__item"><img class="gallery__image" src="/img/web/pobo-stanek-zakulisi-800.webp" srcset="/img/web/pobo-stanek-zakulisi-800.webp 800w, /img/web/pobo-stanek-zakulisi-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Tým Pobo u stolku na veletrhu"></figure>
+          <figure class="gallery__item"><img class="gallery__image" src="/img/web/pobo-tym-veletrh-800.webp" srcset="/img/web/pobo-tym-veletrh-800.webp 800w, /img/web/pobo-tym-veletrh-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1200" loading="lazy" decoding="async" alt="Tým Pobo a Pudeto na veletrhu"></figure>
         </div>
       </div>
-      <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: #a0aec0; font-size: 14px;">
-        © 2025 Vytvořil Michal Štikar
+
+      <figure class="video container">
+        <button class="video__player" type="button" data-video="WucUZUv0jK4" data-video-title="Michal Štikar – přednáška na konferenci Upterdam" aria-label="Přehrát záznam přednášky">
+          <img class="video__poster" src="/img/web/michal-upterdam-1600.webp" srcset="/img/web/michal-upterdam-800.webp 800w, /img/web/michal-upterdam-1600.webp 1600w, /img/web/michal-upterdam-2400.webp 2400w" sizes="(max-width: 1280px) 92vw, 1184px" width="1600" height="1067" loading="lazy" decoding="async" alt="">
+          <span class="video__play">Přehrát přednášku</span>
+        </button>
+        <figcaption class="video__caption">Záznam přednášky na konferenci Upterdam</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="contact" id="kontakt">
+    <div class="contact__grid container">
+      <h2 class="contact__title reveal-text" data-reveal-text>Pojďme probrat vaše kampaně.</h2>
+      <ul class="contact__list">
+        <li class="contact__item"><span class="contact__label">E-mail</span><a class="contact__link" href="mailto:michal.stikar@pudeto.cz">michal.stikar@pudeto.cz</a></li>
+        <li class="contact__item"><span class="contact__label">Telefon Pobo</span><a class="contact__link" href="tel:+420776179098">+420 776 179 098</a></li>
+        <li class="contact__item"><span class="contact__label">LinkedIn</span><a class="contact__link" href="https://cz.linkedin.com/in/stikar" target="_blank" rel="noopener noreferrer">/in/stikar ↗</a></li>
+        <li class="contact__item"><span class="contact__label">Twitter</span><a class="contact__link" href="https://twitter.com/stikar_michal" target="_blank" rel="noopener noreferrer">@stikar_michal ↗</a></li>
+      </ul>
+    </div>
+    <p class="contact__name" aria-hidden="true" data-reveal-letters>Michal Štikar</p>
+    <div class="contact__foot">
+      <div class="contact__foot-inner container">
+        <span class="contact__meta">© 2026 Michal Štikar</span>
+        <a class="contact__meta" href="#top">Nahoru ↑</a>
       </div>
     </div>
   </footer>
-
 </body>
 </html>
