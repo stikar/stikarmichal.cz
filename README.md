@@ -4,8 +4,7 @@ https://www.stikarmichal.cz
 
 ## Struktura
 
-- `index.html` – současná verze webu
-- `new/index.html` – nová verze, dostupná na `/new/`
+- `index.html` – web
 - `src/scss/` – zdrojové styly (abstracts, base, layout, components, sections)
 - `assets/css/main.css` – zkompilované styly, commitují se
 - `assets/js/` – JavaScript jako ES moduly, vstupní bod `main.js`
