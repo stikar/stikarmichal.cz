@@ -1,0 +1,126 @@
+@use "../abstracts/mixins" as *;
+
+.contact {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--radius-section) * -1);
+  padding-top: clamp(70px, 12vh, 140px);
+  overflow: hidden;
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+  background: var(--color-accent);
+  color: var(--color-ink);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: 40px;
+
+    @include down(820px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__title {
+    max-width: 13ch;
+    font-size: clamp(34px, 4.6vw, 68px);
+  }
+
+  &__list {
+    display: grid;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1.5px solid rgba(13, 20, 18, 0.18);
+
+    &:last-child {
+      border-bottom: 1.5px solid rgba(13, 20, 18, 0.18);
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  &__link {
+    background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat 0 100% / 0 2px;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.7vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    transition: background-size 0.4s var(--ease-out);
+
+    &:hover {
+      background-size: 100% 2px;
+    }
+  }
+
+  &__name {
+    margin-top: clamp(50px, 9vh, 110px);
+    padding-top: 0.12em;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: clamp(44px, 14.6vw, 300px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.8;
+    text-align: center;
+    white-space: nowrap;
+
+    @include down(820px) {
+      margin-bottom: -0.04em;
+    }
+  }
+
+  &__letter {
+    display: inline-block;
+    white-space: pre;
+
+    @include with-js {
+      transform: translateY(105%);
+      transition: transform 1s var(--ease-out);
+      transition-delay: calc(var(--index) * 45ms);
+    }
+  }
+
+  &__name.is-visible &__letter {
+    @include with-js {
+      transform: translateY(8%);
+    }
+  }
+
+  &__foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    @include down(820px) {
+      position: static;
+    }
+  }
+
+  &__foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  &__meta {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--color-accent);
+    font-size: 13px;
+    text-decoration: none;
+  }
+}

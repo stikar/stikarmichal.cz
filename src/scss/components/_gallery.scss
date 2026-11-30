@@ -1,0 +1,39 @@
+@use "../abstracts/mixins" as *;
+
+.gallery {
+  overflow: hidden;
+
+  &__row {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding: 0 var(--gutter);
+    will-change: transform;
+
+    @include down(760px) {
+      gap: 10px;
+    }
+  }
+
+  &__item {
+    flex: none;
+    height: clamp(220px, 46vh, 440px);
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ddd;
+
+    @include down(760px) {
+      height: clamp(170px, 30vh, 260px);
+    }
+
+    &:nth-child(even) {
+      margin-top: clamp(16px, 4vh, 44px);
+    }
+  }
+
+  &__image {
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+}

@@ -1,0 +1,21 @@
+import { initCopyEmail } from './modules/copy-email.js';
+import { initGallery } from './modules/gallery.js';
+import { initHero } from './modules/hero.js';
+import { initProcess } from './modules/process.js';
+import { initProjects } from './modules/projects.js';
+import { initQuote } from './modules/quote.js';
+import { initReveal } from './modules/reveal.js';
+import { startScenes } from './modules/scroll-scenes.js';
+import { initStatement } from './modules/statement.js';
+import { initVideo } from './modules/video.js';
+
+initReveal();
+initHero();
+initStatement();
+initProcess();
+initQuote();
+initProjects();
+initGallery();
+initCopyEmail();
+initVideo();
+startScenes();

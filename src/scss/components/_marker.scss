@@ -1,0 +1,23 @@
+@use "../abstracts/mixins" as *;
+
+.marker {
+  margin: 0 -0.06em;
+  padding: 0 0.06em;
+  color: inherit;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 88% / 100% 36%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  .reveal-text & {
+    @include with-js {
+      background-size: 0% 36%;
+      transition: background-size 0.9s var(--ease-out) 0.45s;
+    }
+  }
+
+  .reveal-text.is-visible & {
+    @include with-js {
+      background-size: 100% 36%;
+    }
+  }
+}

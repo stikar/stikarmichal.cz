@@ -1,0 +1,29 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out), background 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &__icon {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  &:hover &__icon {
+    transform: translate(3px, -3px);
+  }
+
+  &--dark {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}

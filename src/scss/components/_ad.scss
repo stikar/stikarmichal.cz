@@ -1,0 +1,32 @@
+@use "../abstracts/mixins" as *;
+
+.ad {
+  display: grid;
+  flex: none;
+  gap: 2px;
+  margin-bottom: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+
+  @include cramped {
+    display: none;
+  }
+
+  &__label {
+    color: var(--color-muted);
+    font-size: 11px;
+  }
+
+  &__headline {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    color: var(--color-muted);
+    font-size: 12.5px;
+  }
+}
