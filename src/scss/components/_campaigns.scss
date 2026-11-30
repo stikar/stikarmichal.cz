@@ -1,0 +1,103 @@
+@use "../abstracts/mixins" as *;
+
+.campaigns {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  min-height: 0;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 82px;
+    align-items: center;
+    gap: 12px;
+    min-height: 26px;
+    border-top: 1px solid var(--color-line);
+    font-size: 13px;
+
+    @include compact {
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 0.8fr) auto;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    @include cramped {
+      min-height: 20px;
+      font-size: 12px;
+    }
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &__name {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__bar {
+    height: 8px;
+    background: #eae9e2;
+  }
+
+  &__fill {
+    display: block;
+    width: calc(var(--before) * 1%);
+    height: 100%;
+    background: var(--color-ink);
+    transition: width 1s var(--ease-out), background 0.5s;
+  }
+
+  &__status {
+    display: grid;
+    justify-self: end;
+    min-width: 0;
+  }
+
+  &__flag,
+  &__fix {
+    grid-area: 1 / 1;
+    justify-self: end;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  &__flag {
+    color: var(--color-danger-text);
+  }
+
+  &__fix {
+    color: var(--color-muted);
+  }
+
+  &__row.is-flagged &__fill {
+    background: var(--color-danger);
+  }
+
+  &__row.is-flagged &__flag {
+    opacity: 1;
+  }
+
+  .demo.is-from-2 &__fill {
+    width: calc(var(--after) * 1%);
+  }
+
+  .demo.is-from-2 &__row.is-flagged &__fill {
+    background: var(--color-ink);
+  }
+
+  .demo.is-from-2 &__row.is-flagged &__flag {
+    opacity: 0;
+  }
+
+  .demo.is-from-2 &__row.is-flagged &__fix {
+    opacity: 1;
+    transition-delay: calc(var(--order) * 120ms + 0.2s);
+  }
+}

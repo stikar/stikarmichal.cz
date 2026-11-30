@@ -1,0 +1,19 @@
+.talks {
+  padding: clamp(60px, 11vh, 130px) 0;
+  border-radius: var(--radius-section) var(--radius-section) 0 0;
+  background: var(--color-paper);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: clamp(28px, 5vh, 56px);
+  }
+
+  &__intro {
+    max-width: 36ch;
+    color: var(--color-muted);
+  }
+}

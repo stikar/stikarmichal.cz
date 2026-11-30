@@ -1,0 +1,93 @@
+@use "../abstracts/mixins" as *;
+
+.rail {
+  position: relative;
+  height: 44px;
+
+  @include landscape {
+    grid-column: 1 / -1;
+  }
+
+  @include without-js {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  &__progress {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-white);
+    transform: scaleX(var(--rail-progress));
+    transform-origin: 0 50%;
+  }
+
+  &__stop {
+    position: absolute;
+    top: 0;
+    left: calc(var(--position) * 100%);
+    padding-top: 22px;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    transition: color 0.4s;
+
+    @include compact {
+      font-size: 13px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: calc(50% - 5.5px);
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      background: var(--color-ink);
+      transition: background 0.4s, border-color 0.4s;
+    }
+
+    &--first {
+      transform: none;
+
+      &::before {
+        left: 0;
+      }
+    }
+
+    &--last {
+      transform: translateX(-100%);
+
+      &::before {
+        left: auto;
+        right: 0;
+      }
+    }
+
+    &.is-reached {
+      color: var(--color-white);
+
+      &::before {
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+      }
+    }
+  }
+}

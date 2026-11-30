@@ -1,0 +1,208 @@
+@use "../abstracts/mixins" as *;
+
+.process {
+  &__head {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: end;
+    gap: 20px 60px;
+    padding-top: clamp(50px, 9vh, 110px);
+    padding-bottom: clamp(30px, 6vh, 64px);
+
+    @include compact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__intro {
+    max-width: 44ch;
+    color: var(--color-muted);
+    font-size: clamp(15px, 1.2vw, 18px);
+  }
+
+  &__track {
+    --rail-progress: 0;
+
+    height: calc(var(--viewport-height) * 5.4);
+    border-radius: var(--radius-section);
+    background: var(--color-ink);
+    color: var(--color-white);
+
+    @include without-js {
+      height: auto;
+    }
+  }
+
+  &__pin {
+    --step: 0;
+
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(14px, 2.6vh, 30px);
+    height: var(--viewport-height);
+    padding-top: 98px;
+    padding-bottom: clamp(18px, 3.4vh, 40px);
+
+    @include compact {
+      gap: 14px;
+      padding-top: 86px;
+    }
+
+    @include cramped {
+      gap: 10px;
+      padding-top: 76px;
+      padding-bottom: 12px;
+    }
+
+    @include landscape {
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: 24px;
+      padding-top: 70px;
+    }
+
+    @include without-js {
+      position: relative;
+      height: auto;
+      padding-bottom: 60px;
+    }
+  }
+
+  &__summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(16px, 3vw, 44px);
+
+    @include compact {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @include landscape {
+      align-self: center;
+    }
+
+    @include without-js {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__counter {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.14em;
+    height: 0.9em;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: clamp(48px, 9vh, 104px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+
+    @include compact {
+      font-size: 40px;
+    }
+
+    @include landscape {
+      font-size: 30px;
+    }
+
+    @include without-js {
+      display: none;
+    }
+  }
+
+  &__counter-roll {
+    display: grid;
+    transform: translateY(calc(var(--step) * -0.9em));
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  &__counter-digit {
+    height: 0.9em;
+  }
+
+  &__counter-total {
+    margin-top: 0.5em;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  &__steps {
+    display: grid;
+
+    @include compact {
+      min-height: 9.5em;
+    }
+
+    @include cramped {
+      min-height: 8.2em;
+    }
+
+    @include landscape {
+      min-height: 0;
+    }
+  }
+
+  &__step {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: clamp(14px, 3vw, 44px);
+    opacity: 0;
+    transform: translateY(22px);
+    pointer-events: none;
+    transition: opacity 0.45s, transform 0.7s var(--ease-out);
+
+    @include compact {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    &.is-past {
+      transform: translateY(-22px);
+    }
+
+    &.is-active {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    @include without-js {
+      grid-area: auto;
+      margin-bottom: 28px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &__step-title {
+    max-width: 16ch;
+    font-size: clamp(22px, 2.5vw, 38px);
+
+    @include cramped {
+      font-size: 20px;
+    }
+  }
+
+  &__step-text {
+    max-width: 52ch;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: clamp(14.5px, 1.15vw, 17.5px);
+
+    @include cramped {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+  }
+}

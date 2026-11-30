@@ -1,0 +1,42 @@
+@use "../abstracts/mixins" as *;
+
+.reveal-text {
+  &__word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    margin: -0.16em -0.02em -0.12em;
+    padding: 0.16em 0.02em 0.12em;
+  }
+
+  &__inner {
+    display: inline-block;
+
+    @include with-js {
+      transform: translateY(115%);
+      transition: transform 0.85s var(--ease-out);
+      transition-delay: calc(var(--index) * 38ms);
+    }
+  }
+
+  &.is-visible &__inner {
+    @include with-js {
+      transform: none;
+    }
+  }
+}
+
+.reveal {
+  @include with-js {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+
+  &.is-visible {
+    @include with-js {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

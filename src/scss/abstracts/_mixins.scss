@@ -1,0 +1,47 @@
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin compact {
+  @media (max-width: 900px), (max-height: 520px) {
+    @content;
+  }
+}
+
+@mixin cramped {
+  @media (max-width: 900px) and (max-height: 640px), (max-height: 520px) {
+    @content;
+  }
+}
+
+@mixin landscape {
+  @media (max-height: 520px) and (min-width: 600px) {
+    @content;
+  }
+}
+
+@mixin unstacked {
+  @media (max-width: 900px), (max-height: 640px) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin with-js {
+  .js & {
+    @content;
+  }
+}
+
+@mixin without-js {
+  html:not(.js) & {
+    @content;
+  }
+}
