@@ -1,0 +1,132 @@
+@use "../abstracts/mixins" as *;
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: rgb(13 20 18 / 0.96);
+  color: var(--color-white);
+
+  &[open] {
+    animation: lightbox-in 0.35s var(--ease-out);
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  &__track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__slide {
+    display: grid;
+    flex: 0 0 100%;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    min-width: 0;
+    padding: clamp(64px, 9vh, 96px) clamp(12px, 7vw, 112px);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+
+    @include down(760px) {
+      padding-inline: 0;
+    }
+  }
+
+  &__image {
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    border-radius: 14px;
+    object-fit: contain;
+
+    @include down(760px) {
+      border-radius: 0;
+    }
+  }
+
+  &__counter {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  &__close,
+  &__arrow {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    font-size: 20px;
+    transition: background 0.3s, color 0.3s, opacity 0.3s;
+
+    &:hover:not(:disabled) {
+      background: var(--color-white);
+      color: var(--color-ink);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-accent);
+      border-radius: 50%;
+    }
+  }
+
+  &__close {
+    top: 10px;
+    right: 12px;
+    border-color: transparent;
+    font-size: 26px;
+  }
+
+  &__arrow {
+    top: 50%;
+    translate: 0 -50%;
+
+    &:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &--prev {
+      left: clamp(8px, 2vw, 32px);
+    }
+
+    &--next {
+      right: clamp(8px, 2vw, 32px);
+    }
+
+    @media (hover: none) {
+      display: none;
+    }
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}

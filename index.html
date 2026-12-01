@@ -58,6 +58,7 @@
   <link rel="modulepreload" href="/assets/js/modules/quote.js">
   <link rel="modulepreload" href="/assets/js/modules/projects.js">
   <link rel="modulepreload" href="/assets/js/modules/gallery.js">
+  <link rel="modulepreload" href="/assets/js/modules/lightbox.js">
   <link rel="modulepreload" href="/assets/js/modules/copy-email.js">
   <link rel="modulepreload" href="/assets/js/modules/video.js">
   <script type="module" src="/assets/js/main.js"></script>
@@ -365,11 +366,18 @@
       </header>
 
       <div class="gallery" data-module="gallery">
-        <div class="gallery__row" data-gallery-row>
-          <figure class="gallery__item"><img class="gallery__image" src="/img/web/michal-upterdam-800.webp" srcset="/img/web/michal-upterdam-800.webp 800w, /img/web/michal-upterdam-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar na pódiu konference Upterdam"></figure>
-          <figure class="gallery__item"><img class="gallery__image" src="/img/web/michal-skoleni-800.webp" srcset="/img/web/michal-skoleni-800.webp 800w, /img/web/michal-skoleni-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar ukazuje na promítanou produktovou stránku"></figure>
-          <figure class="gallery__item"><img class="gallery__image" src="/img/web/pobo-stanek-zakulisi-800.webp" srcset="/img/web/pobo-stanek-zakulisi-800.webp 800w, /img/web/pobo-stanek-zakulisi-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Tým Pobo u stolku na veletrhu"></figure>
-          <figure class="gallery__item"><img class="gallery__image" src="/img/web/pobo-tym-veletrh-800.webp" srcset="/img/web/pobo-tym-veletrh-800.webp 800w, /img/web/pobo-tym-veletrh-1600.webp 1600w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1200" loading="lazy" decoding="async" alt="Tým Pobo a Pudeto na veletrhu"></figure>
+        <ul class="gallery__track" data-gallery-track>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/michal-upterdam-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/michal-upterdam-800.webp" srcset="/img/web/michal-upterdam-800.webp 800w, /img/web/michal-upterdam-1600.webp 1600w, /img/web/michal-upterdam-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar na pódiu konference Upterdam"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/michal-mikrofon-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/michal-mikrofon-800.webp" srcset="/img/web/michal-mikrofon-800.webp 800w, /img/web/michal-mikrofon-1600.webp 1600w, /img/web/michal-mikrofon-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar přednáší s mikrofonem v ruce"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/konference-sal-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/konference-sal-800.webp" srcset="/img/web/konference-sal-800.webp 800w, /img/web/konference-sal-1600.webp 1600w, /img/web/konference-sal-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Zaplněný sál při přednášce"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/michal-skoleni-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/michal-skoleni-800.webp" srcset="/img/web/michal-skoleni-800.webp 800w, /img/web/michal-skoleni-1600.webp 1600w, /img/web/michal-skoleni-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Michal Štikar ukazuje na promítanou produktovou stránku"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/konference-publikum-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/konference-publikum-800.webp" srcset="/img/web/konference-publikum-800.webp 800w, /img/web/konference-publikum-1600.webp 1600w, /img/web/konference-publikum-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Publikum na konferenci"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/pobo-stanek-zakulisi-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/pobo-stanek-zakulisi-800.webp" srcset="/img/web/pobo-stanek-zakulisi-800.webp 800w, /img/web/pobo-stanek-zakulisi-1600.webp 1600w, /img/web/pobo-stanek-zakulisi-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1067" loading="lazy" decoding="async" alt="Tým Pobo u stolku na veletrhu"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="/img/web/pobo-tym-veletrh-2400.webp" data-gallery-link><img class="gallery__image" src="/img/web/pobo-tym-veletrh-800.webp" srcset="/img/web/pobo-tym-veletrh-800.webp 800w, /img/web/pobo-tym-veletrh-1600.webp 1600w, /img/web/pobo-tym-veletrh-2400.webp 2400w" sizes="(max-width: 760px) 390px, 660px" width="1600" height="1200" loading="lazy" decoding="async" alt="Tým Pobo a Pudeto na veletrhu"></a></li>
+        </ul>
+        <div class="gallery__controls container">
+          <button class="gallery__arrow" type="button" data-gallery-prev aria-label="Předchozí fotky">←</button>
+          <button class="gallery__arrow" type="button" data-gallery-next aria-label="Další fotky">→</button>
         </div>
       </div>
 
