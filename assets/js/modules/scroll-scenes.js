@@ -25,9 +25,6 @@ const requestUpdate = () => {
 export const pinnedProgress = (rect, viewportHeight) =>
   clamp(-rect.top / Math.max(1, rect.height - viewportHeight));
 
-export const passingProgress = (rect, viewportHeight) =>
-  clamp((viewportHeight - rect.top) / (viewportHeight + rect.height));
-
 export const addScene = (element, render) => {
   if (element) scenes.push({ element, render });
 };
